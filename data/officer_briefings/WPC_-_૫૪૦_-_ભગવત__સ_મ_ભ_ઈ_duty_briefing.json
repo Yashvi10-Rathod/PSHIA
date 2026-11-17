@@ -1,0 +1,25 @@
+{
+  "officer_name": "WPC - ૫૪૦ - ભગવતી સોમાભાઈ",
+  "is_senior": false,
+  "shift_category": "noon_day",
+  "report_id": "SHR-20261117-49FCF009",
+  "dispatched_at": "2026-11-17 14:59:11",
+  "handover_date": "૨૮-૧૦-૨૦૨૬",
+  "shift_name": "જનરલ ડે શિફ્ટ (General Day Shift)",
+  "shift_timing": "10:30 થી 18:00",
+  "reporting_time": "10:15 કલાકે (૧૫ મિનિટ વહેલા હાજરી / રોલ કોલ)",
+  "duty_location": "પોલીસ મુખ્યાલય, અમદાવાદ શહેર",
+  "lead_supervisor": "શ્રી આર જે યોગી સાહેબ",
+  "duty_type": "સામાન્ય પોલીસ ફરજ (General Police Duty)",
+  "station_precinct": "અમદાવાદ શહેર પોલીસ મુખ્યાલય — એફ-૧૨ કંપની",
+  "total_tasks": 1,
+  "tasks": [
+    {
+      "task_id": "TASK-097",
+      "instructions": "ડોક્યુમેંટ વેરિફિકેશન - જનરલ ડે શિફ્ટ (General Day Shift) - ૧૦:૩૦ થી ૧૮:૦૦ - હાજર / On Duty",
+      "urgency": "Routine",
+      "status": "Pending",
+      "source_excerpt": "૧૧૧ - WPC - ૫૪૦ - ભગવતી સોમાભાઈ - ડોક્યુમેંટ વેરિફિકેશન - જનરલ ડે શિફ્ટ (General Day Shift) - ૧૦:૩૦ થી ૧૮:૦૦ - હાજર / On Duty"
+    }
+  ]
+}

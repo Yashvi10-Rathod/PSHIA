@@ -1,0 +1,36 @@
+{
+  "officer_name": "Officer Thompson",
+  "report_id": "SHR-20261030-241A143A",
+  "dispatched_at": "2026-10-30 17:08:18",
+  "handover_date": "2026-10-29",
+  "shift_name": "Evening Watch (15:00 - 23:30)",
+  "lead_supervisor": "Insp. V. K. Jadeja #108",
+  "station_precinct": "Sector 1 - Central Precinct & Crime Branch",
+  "total_tasks": 3,
+  "tasks": [
+    {
+      "task_id": "TASK-008",
+      "description": "TASK-007 - Vehicle Theft - Case #24-1007 - Patrol unit recovered stolen white pickup on 8th Ave. Officer Thompson must file supplemental recovery report before 21:00 hrs. - Officer Thompson - before 21:00 hrs - Routine - In Progress - Owner notified by phone",
+      "deadline": "before 21:00 hrs",
+      "urgency": "Routine",
+      "status": "In Progress",
+      "source_excerpt": "TASK-007 - Vehicle Theft - Case #24-1007 - Patrol unit recovered stolen white pickup on 8th Ave. Officer Thompson must file supplemental recovery report before 21:00 hrs. - Officer Thompson - before 21:00 hrs - Routine - In Progress - Owner notified by phone"
+    },
+    {
+      "task_id": "TASK-021",
+      "description": "TASK-022 - Judicial Subpoena Delivery - Case #24-1022 - Officer Thompson must deliver key witness summons to Dr. Mehta at medical center before 17:30 hours. - Officer Thompson - before 17:30 hours - Routine - In Progress - Court date set for tomorrow morning",
+      "deadline": "before 17:30 hours",
+      "urgency": "Routine",
+      "status": "In Progress",
+      "source_excerpt": "TASK-022 - Judicial Subpoena Delivery - Case #24-1022 - Officer Thompson must deliver key witness summons to Dr. Mehta at medical center before 17:30 hours. - Officer Thompson - before 17:30 hours - Routine - In Progress - Court date set for tomorrow morning"
+    },
+    {
+      "task_id": "TASK-033",
+      "description": "TASK-037 - Night Sector Foot Patrol - Case #24-1037 - Officer Thompson and partner assigned to commercial market foot patrol from 22:00 to 02:00 hrs. - Officer Thompson - by 22:00 hrs - Routine - Pending - Jewelry shop shutter checks",
+      "deadline": "by 22:00 hrs",
+      "urgency": "Routine",
+      "status": "Pending",
+      "source_excerpt": "TASK-037 - Night Sector Foot Patrol - Case #24-1037 - Officer Thompson and partner assigned to commercial market foot patrol from 22:00 to 02:00 hrs. - Officer Thompson - by 22:00 hrs - Routine - Pending - Jewelry shop shutter checks"
+    }
+  ]
+}

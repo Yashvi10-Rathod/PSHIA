@@ -1,0 +1,25 @@
+{
+  "officer_name": "Sgt. Miller",
+  "is_senior": false,
+  "shift_category": "morning",
+  "report_id": "SHR-20261117-74A8B808",
+  "dispatched_at": "2026-11-17 15:17:29",
+  "handover_date": "2026-10-29",
+  "shift_name": "Day Watch (07:00 - 15:30)",
+  "shift_timing": "18:00 થી 02:00",
+  "reporting_time": "17:45 કલાકે (૧૫ મિનિટ વહેલા હાજરી / રોલ કોલ)",
+  "duty_location": "પોલીસ મુખ્યાલય, અમદાવાદ શહેર",
+  "lead_supervisor": "Sgt. Marcus Miller #402",
+  "duty_type": "સામાન્ય પોલીસ ફરજ (General Police Duty)",
+  "station_precinct": "West District Precinct",
+  "total_tasks": 1,
+  "tasks": [
+    {
+      "task_id": "TASK-003",
+      "instructions": "Conduct follow-up witness interview regarding incident report.",
+      "urgency": "High",
+      "status": "Pending",
+      "source_excerpt": "URGENT: High priority follow-up needed on Case #24-8902. Witness callback requested regarding silver SUV. Sgt. Miller designated Officer Chen to conduct follow-up interview before 18:00 hrs."
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "officer_name": "WPC - ૧૯૨૯ - ઈરમબાનુ ઈશાકઅલી",
+  "is_senior": false,
+  "shift_category": "night_bandobast",
+  "report_id": "SHR-20261117-49FCF009",
+  "dispatched_at": "2026-11-17 14:59:11",
+  "handover_date": "૨૮-૧૦-૨૦૨૬",
+  "shift_name": "નાઇટ પેટ્રોલિંગ શિફ્ટ (Night Watch)",
+  "shift_timing": "20:00 થી 08:00",
+  "reporting_time": "19:45 કલાકે (૧૫ મિનિટ વહેલા હાજરી / રોલ કોલ)",
+  "duty_location": "પોલીસ મુખ્યાલય, અમદાવાદ શહેર",
+  "lead_supervisor": "શ્રી આર જે યોગી સાહેબ",
+  "duty_type": "સામાન્ય પોલીસ ફરજ (General Police Duty)",
+  "station_precinct": "અમદાવાદ શહેર પોલીસ મુખ્યાલય — એફ-૧૨ કંપની",
+  "total_tasks": 1,
+  "tasks": [
+    {
+      "task_id": "TASK-080",
+      "instructions": "દેના બેન્ક  નાઈટ હાજર - રાત્રિ શિફ્ટ (Night Shift) - ૨૦:૦૦ થી સવાર (Night) - હાજર / On Duty",
+      "urgency": "Medium",
+      "status": "Pending",
+      "source_excerpt": "૯૪ - WPC - ૧૯૨૯ - ઈરમબાનુ ઈશાકઅલી - દેના બેન્ક  નાઈટ હાજર - રાત્રિ શિફ્ટ (Night Shift) - ૨૦:૦૦ થી સવાર (Night) - હાજર / On Duty"
+    }
+  ]
+}

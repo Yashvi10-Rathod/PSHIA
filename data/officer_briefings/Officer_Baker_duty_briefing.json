@@ -1,0 +1,28 @@
+{
+  "officer_name": "Officer Baker",
+  "report_id": "SHR-20261030-241A143A",
+  "dispatched_at": "2026-10-30 17:08:18",
+  "handover_date": "2026-10-29",
+  "shift_name": "Evening Watch (15:00 - 23:30)",
+  "lead_supervisor": "Insp. V. K. Jadeja #108",
+  "station_precinct": "Sector 1 - Central Precinct & Crime Branch",
+  "total_tasks": 2,
+  "tasks": [
+    {
+      "task_id": "TASK-016",
+      "description": "TASK-016 - Commercial Overload Impound - Case #24-1016 - Heavy cargo truck impounded at weigh station. Officer Baker must submit weight violation citation by 20:00 hrs. - Officer Baker - by 20:00 hrs - Routine - Pending - Overweight by 4,200 kg",
+      "deadline": "by 20:00 hrs",
+      "urgency": "Routine",
+      "status": "Pending",
+      "source_excerpt": "TASK-016 - Commercial Overload Impound - Case #24-1016 - Heavy cargo truck impounded at weigh station. Officer Baker must submit weight violation citation by 20:00 hrs. - Officer Baker - by 20:00 hrs - Routine - Pending - Overweight by 4,200 kg"
+    },
+    {
+      "task_id": "TASK-019",
+      "description": "TASK-019 - Highway Speeding Pursuit - Case #24-1019 - Pursuit dashcam footage must be downloaded and archived to evidence server by Officer Baker before end of shift. - Officer Baker - before end of shift - Medium - Pending - Dashcam unit #08",
+      "deadline": "before end of shift",
+      "urgency": "Medium",
+      "status": "Pending",
+      "source_excerpt": "TASK-019 - Highway Speeding Pursuit - Case #24-1019 - Pursuit dashcam footage must be downloaded and archived to evidence server by Officer Baker before end of shift. - Officer Baker - before end of shift - Medium - Pending - Dashcam unit #08"
+    }
+  ]
+}

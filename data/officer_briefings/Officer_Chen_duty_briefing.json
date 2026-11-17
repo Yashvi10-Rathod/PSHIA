@@ -1,0 +1,28 @@
+{
+  "officer_name": "Officer Chen",
+  "report_id": "SHR-20261030-241A143A",
+  "dispatched_at": "2026-10-30 17:08:18",
+  "handover_date": "2026-10-29",
+  "shift_name": "Evening Watch (15:00 - 23:30)",
+  "lead_supervisor": "Insp. V. K. Jadeja #108",
+  "station_precinct": "Sector 1 - Central Precinct & Crime Branch",
+  "total_tasks": 2,
+  "tasks": [
+    {
+      "task_id": "TASK-015",
+      "description": "TASK-015 - Emergency Escort - Case #24-1015 - Officer Chen completed medical organ transport escort from airport to general hospital. - Officer Chen - Not specified - Routine - Completed - Hospital security signed custody transfer",
+      "deadline": "Not specified",
+      "urgency": "High",
+      "status": "Completed",
+      "source_excerpt": "TASK-015 - Emergency Escort - Case #24-1015 - Officer Chen completed medical organ transport escort from airport to general hospital. - Officer Chen - Not specified - Routine - Completed - Hospital security signed custody transfer"
+    },
+    {
+      "task_id": "TASK-031",
+      "description": "TASK-035 - VIP Dignitary Movement - Case #24-1035 - Officer Chen needs to verify route clearance and pilot vehicle emergency radio before 19:00 hrs. - Officer Chen - before 19:00 hrs - High - Pending - Convoy departure at 19:30 hrs",
+      "deadline": "before 19:00 hrs",
+      "urgency": "High",
+      "status": "Pending",
+      "source_excerpt": "TASK-035 - VIP Dignitary Movement - Case #24-1035 - Officer Chen needs to verify route clearance and pilot vehicle emergency radio before 19:00 hrs. - Officer Chen - before 19:00 hrs - High - Pending - Convoy departure at 19:30 hrs"
+    }
+  ]
+}

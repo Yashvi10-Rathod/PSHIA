@@ -1,0 +1,20 @@
+{
+  "officer_name": "Sgt. Jenkins",
+  "report_id": "SHR-20261030-241A143A",
+  "dispatched_at": "2026-10-30 17:08:18",
+  "handover_date": "2026-10-29",
+  "shift_name": "Evening Watch (15:00 - 23:30)",
+  "lead_supervisor": "Insp. V. K. Jadeja #108",
+  "station_precinct": "Sector 1 - Central Precinct & Crime Branch",
+  "total_tasks": 1,
+  "tasks": [
+    {
+      "task_id": "TASK-010",
+      "description": "TASK-009 - Missing Juvenile - Case #24-1009 - CRITICAL: Immediate welfare check required at Grand Bus Terminal. Sgt. Jenkins assigned Officer Wilson to coordinate with station security before 17:00 hrs. - Sgt. Jenkins - before 17:00 hrs - High - Pending - Broadcast sent to all field units",
+      "deadline": "before 17:00 hrs",
+      "urgency": "High",
+      "status": "Pending",
+      "source_excerpt": "TASK-009 - Missing Juvenile - Case #24-1009 - CRITICAL: Immediate welfare check required at Grand Bus Terminal. Sgt. Jenkins assigned Officer Wilson to coordinate with station security before 17:00 hrs. - Sgt. Jenkins - before 17:00 hrs - High - Pending - Broadcast sent to all field units"
+    }
+  ]
+}

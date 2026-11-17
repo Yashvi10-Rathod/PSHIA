@@ -1,0 +1,28 @@
+{
+  "officer_name": "Det. Sharma",
+  "report_id": "SHR-20261030-241A143A",
+  "dispatched_at": "2026-10-30 17:08:18",
+  "handover_date": "2026-10-29",
+  "shift_name": "Evening Watch (15:00 - 23:30)",
+  "lead_supervisor": "Insp. V. K. Jadeja #108",
+  "station_precinct": "Sector 1 - Central Precinct & Crime Branch",
+  "total_tasks": 2,
+  "tasks": [
+    {
+      "task_id": "TASK-011",
+      "description": "TASK-010 - Shoplifting & Custody - Case #24-1010 - Det. Sharma needs to verify surveillance video and submit arrest paperwork to desk sergeant before 19:30 hours. - Det. Sharma - before 19:30 hours - Routine - Pending - Suspect held in holding cell 2",
+      "deadline": "before 19:30 hours",
+      "urgency": "Routine",
+      "status": "Pending",
+      "source_excerpt": "TASK-010 - Shoplifting & Custody - Case #24-1010 - Det. Sharma needs to verify surveillance video and submit arrest paperwork to desk sergeant before 19:30 hours. - Det. Sharma - before 19:30 hours - Routine - Pending - Suspect held in holding cell 2"
+    },
+    {
+      "task_id": "TASK-028",
+      "description": "TASK-030 - Forensic Ballistics Request - Case #24-1030 - Det. Sharma needs to deliver ballistic bullet casing samples to State FSL Laboratory by 18:00 hrs. - Det. Sharma - by 18:00 hrs - Medium - Pending - FSL requisition memo #441",
+      "deadline": "by 18:00 hrs",
+      "urgency": "Routine",
+      "status": "Pending",
+      "source_excerpt": "TASK-030 - Forensic Ballistics Request - Case #24-1030 - Det. Sharma needs to deliver ballistic bullet casing samples to State FSL Laboratory by 18:00 hrs. - Det. Sharma - by 18:00 hrs - Medium - Pending - FSL requisition memo #441"
+    }
+  ]
+}

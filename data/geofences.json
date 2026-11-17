@@ -1,0 +1,193 @@
+{
+  "c_branch": {
+    "id": "c_branch",
+    "name_gu": "સી-શાખા, પોલીસ કમિશનર કચેરી (CP Office)",
+    "name_en": "C-Branch, Police Commissioner Office (CP Office)",
+    "name_hi": "सी-शाखा, पुलिस कमिश्नर कार्यालय (CP Office)",
+    "aliases": [
+      "સી-શાખા",
+      "c-branch",
+      "c branch",
+      "cp office",
+      "સી.પી.ઓફિસ"
+    ],
+    "latitude": 23.0338,
+    "longitude": 72.585,
+    "radius_meters": 60.0
+  },
+  "metro_station": {
+    "id": "metro_station",
+    "name_gu": "મેટ્રો સ્ટેશન - બંદોબસ્ત સુરક્ષા ચોકી",
+    "name_en": "Metro Station Security Post",
+    "name_hi": "मेट्रो स्टेशन - सुरक्षा चौकी",
+    "aliases": [
+      "મેટ્રો",
+      "metro",
+      "metro station",
+      "મેટ્રો બંદોબસ્ત"
+    ],
+    "latitude": 23.0225,
+    "longitude": 72.5714,
+    "radius_meters": 60.0
+  },
+  "hq_company": {
+    "id": "hq_company",
+    "name_gu": "એફ-૧૨ કંપની કચેરી, મુખ્યાલય",
+    "name_en": "F-12 Company Office, Police HQ",
+    "name_hi": "एफ-12 कंपनी कार्यालय, पुलिस मुख्यालय",
+    "aliases": [
+      "એફ-૧૨",
+      "f-12",
+      "મુખ્યાલય",
+      "hq",
+      "company office",
+      "કંપની કચેરી"
+    ],
+    "latitude": 23.0451,
+    "longitude": 72.5632,
+    "radius_meters": 70.0
+  },
+  "i_branch": {
+    "id": "i_branch",
+    "name_gu": "આઇ-શાખા, મુખ્યાલય (I-Branch HQ)",
+    "name_en": "I-Branch, Police Headquarters",
+    "name_hi": "आई-शाखा, पुलिस मुख्यालय (I-Branch HQ)",
+    "aliases": [
+      "આઇ-શાખા",
+      "i-branch",
+      "i branch"
+    ],
+    "latitude": 23.0455,
+    "longitude": 72.563,
+    "radius_meters": 60.0
+  },
+  "control_room_112": {
+    "id": "control_room_112",
+    "name_gu": "૧૧૨ ઇમરજન્સી કંટ્રોલ સેન્ટર / DCP કંટ્રોલ",
+    "name_en": "112 Emergency Control Center / DCP Control",
+    "name_hi": "112 आपातकालीन कंट्रोल सेंटर / DCP कंट्रोल",
+    "aliases": [
+      "૧૧૨",
+      "112",
+      "dcp કંટ્રોલ",
+      "ઇમરજન્સી કંટ્રોલ",
+      "કંટ્રોલ રૂમ"
+    ],
+    "latitude": 23.034,
+    "longitude": 72.5855,
+    "radius_meters": 50.0
+  },
+  "cctv_command": {
+    "id": "cctv_command",
+    "name_gu": "CCTV કંટ્રોલ એન્ડ કમાન્ડ સેન્ટર, સી.પી.ઓફિસ",
+    "name_en": "CCTV Command & Control Center, CP Office",
+    "name_hi": "CCTV कंट्रोल एवं कमांड सेंटर, सीपी कार्यालय",
+    "aliases": [
+      "cctv",
+      "સીસીટીવી",
+      "command center",
+      "મોનિટરિંગ"
+    ],
+    "latitude": 23.0335,
+    "longitude": 72.5848,
+    "radius_meters": 50.0
+  },
+  "cyber_crime": {
+    "id": "cyber_crime",
+    "name_gu": "સાઇબર ક્રાઇમ બ્રાન્ચ કચેરી",
+    "name_en": "Cyber Crime Branch Office",
+    "name_hi": "साइबर क्राइम ब्रांच कार्यालय",
+    "aliases": [
+      "સાઇબર",
+      "cyber",
+      "cyber crime",
+      "સાઇબર ક્રાઇમ"
+    ],
+    "latitude": 23.038,
+    "longitude": 72.562,
+    "radius_meters": 60.0
+  },
+  "crime_branch": {
+    "id": "crime_branch",
+    "name_gu": "ક્રાઇમ બ્રાન્ચ મુખ્યાલય",
+    "name_en": "Crime Branch Headquarters",
+    "name_hi": "क्राइम ब्रांच मुख्यालय",
+    "aliases": [
+      "ક્રાઇમ બ્રાન્ચ",
+      "crime branch"
+    ],
+    "latitude": 23.018,
+    "longitude": 72.592,
+    "radius_meters": 80.0
+  },
+  "grocery_store": {
+    "id": "grocery_store",
+    "name_gu": "પોલીસ હેડક્વાર્ટર ગ્રોસરી સ્ટોર શાખા",
+    "name_en": "Police HQ Grocery Store Branch",
+    "name_hi": "पुलिस मुख्यालय ग्रोसरी स्टोर शाखा",
+    "aliases": [
+      "ગ્રોસરી સ્ટોર",
+      "store",
+      "સ્ટોર"
+    ],
+    "latitude": 23.0448,
+    "longitude": 72.564,
+    "radius_meters": 60.0
+  },
+  "shri_om_infotech": {
+    "id": "shri_om_infotech",
+    "name_gu": "શ્રી ઓમ ઇન્ફોટેક, ગોપાલ પેલેસ, વિંગ-બી, ૩૦૮-૩૦૯, માન રેસિડેન્સી પાછળ, ઝાંસી કી રાણી BRTS પાસે, નહેરુનગર, આંબાવાડી, અમદાવાદ ૩૮૦૦૧૫ (Shri Om Infotech, Gopal Palace Wing-B)",
+    "name_en": "Shri Om Infotech, Gopal Palace, Wing-B, 308-309, behind Hotel Maan Residency, nr Jhansi ki Rani BRTS, Nehru Nagar, Ambawadi, Ahmedabad 380015",
+    "name_hi": "श्री ओम इन्फोटेक, गोपाल पैलेस, विंग-बी 308-309, होटल मान रेजीडेंसी के पीछे, झांसी की रानी BRTS बस स्टॉप, नेहरू नगर, आंबावाड़ी, अहमदाबाद 380015",
+    "aliases": [
+      "shri om infotech",
+      "om infotech",
+      "shri om",
+      "gopal palace",
+      "gopal place",
+      "gopal",
+      "wing - b",
+      "wing b",
+      "b-wing",
+      "b wing",
+      "308-309",
+      "308",
+      "309",
+      "hotel maan residency",
+      "maan residency",
+      "maan",
+      "jhansi ki rani",
+      "jhanshi ki rani",
+      "jhansi",
+      "nehru nagar",
+      "nehrunagar",
+      "ambawadi",
+      "amba vadi",
+      "380015",
+      "ગોપાલ પેલેસ",
+      "ઓમ ઇન્ફોટેક",
+      "શ્રી ઓમ",
+      "ઝાંસી કી રાણી",
+      "નહેરુનગર",
+      "આંબાવાડી"
+    ],
+    "latitude": 23.024,
+    "longitude": 72.538,
+    "radius_meters": 600.0
+  },
+  "default_hq": {
+    "id": "default_hq",
+    "name_gu": "પોલીસ મુખ્યાલય, અમદાવાદ શહેર",
+    "name_en": "Police Headquarters, Ahmedabad City",
+    "name_hi": "पुलिस मुख्यालय, अहमदाबाद शहर",
+    "aliases": [
+      "default",
+      "મુખ્યાલય",
+      "police headquarters",
+      "શહેર પોલીસ"
+    ],
+    "latitude": 23.045,
+    "longitude": 72.5635,
+    "radius_meters": 100.0
+  }
+}

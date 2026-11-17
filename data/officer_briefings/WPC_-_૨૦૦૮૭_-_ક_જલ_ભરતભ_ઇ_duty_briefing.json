@@ -1,0 +1,25 @@
+{
+  "officer_name": "WPC - ૨૦૦૮૭ - કાજલ ભરતભાઇ",
+  "is_senior": false,
+  "shift_category": "night_bandobast",
+  "report_id": "SHR-20261117-49FCF009",
+  "dispatched_at": "2026-11-17 14:59:11",
+  "handover_date": "૨૮-૧૦-૨૦૨૬",
+  "shift_name": "બપોર શિફ્ટ (Noon Shift)",
+  "shift_timing": "12:00 થી 20:00",
+  "reporting_time": "11:45 કલાકે (૧૫ મિનિટ વહેલા હાજરી / રોલ કોલ)",
+  "duty_location": "પોલીસ મુખ્યાલય, અમદાવાદ શહેર",
+  "lead_supervisor": "શ્રી આર જે યોગી સાહેબ",
+  "duty_type": "સામાન્ય પોલીસ ફરજ (General Police Duty)",
+  "station_precinct": "અમદાવાદ શહેર પોલીસ મુખ્યાલય — એફ-૧૨ કંપની",
+  "total_tasks": 1,
+  "tasks": [
+    {
+      "task_id": "TASK-061",
+      "instructions": "SOG સરદારનગર ૧૨ થી ૨૦:૦૦ - બપોર શિફ્ટ (Afternoon Shift) - ૧૨:૦૦ થી ૨૦:૦૦ - હાજર / On Duty",
+      "urgency": "Medium",
+      "status": "Pending",
+      "source_excerpt": "૭૫ - WPC - ૨૦૦૮૭ - કાજલ ભરતભાઇ - SOG સરદારનગર ૧૨ થી ૨૦:૦૦ - બપોર શિફ્ટ (Afternoon Shift) - ૧૨:૦૦ થી ૨૦:૦૦ - હાજર / On Duty"
+    }
+  ]
+}

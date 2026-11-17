@@ -1,0 +1,20 @@
+{
+  "officer_name": "Officer Martinez",
+  "report_id": "SHR-20261030-241A143A",
+  "dispatched_at": "2026-10-30 17:08:18",
+  "handover_date": "2026-10-29",
+  "shift_name": "Evening Watch (15:00 - 23:30)",
+  "lead_supervisor": "Insp. V. K. Jadeja #108",
+  "station_precinct": "Sector 1 - Central Precinct & Crime Branch",
+  "total_tasks": 1,
+  "tasks": [
+    {
+      "task_id": "TASK-014",
+      "description": "TASK-013 - Abandoned Vehicle - Case #24-1013 - Officer Martinez must inspect the commercial van parked on West Bypass and file 72-hour impound notice before 18:30 hrs. - Officer Martinez - before 18:30 hrs - Routine - Pending - No plates attached",
+      "deadline": "before 18:30 hrs",
+      "urgency": "Routine",
+      "status": "Pending",
+      "source_excerpt": "TASK-013 - Abandoned Vehicle - Case #24-1013 - Officer Martinez must inspect the commercial van parked on West Bypass and file 72-hour impound notice before 18:30 hrs. - Officer Martinez - before 18:30 hrs - Routine - Pending - No plates attached"
+    }
+  ]
+}

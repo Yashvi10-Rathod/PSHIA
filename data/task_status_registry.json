@@ -1,0 +1,59 @@
+{
+  "tasks": {
+    "TASK-999": {
+      "task_id": "TASK-999",
+      "status": "In Progress",
+      "updated_by": "Commander Test",
+      "updated_at": "2026-11-17 15:17:28",
+      "remarks": ""
+    },
+    "TASK-YASHVI-001": {
+      "task_id": "TASK-YASHVI-001",
+      "status": "Pending",
+      "updated_by": "Roster System",
+      "updated_at": "2026-11-16 13:36:42",
+      "remarks": "Assigned to Gopal Palace B-Wing"
+    },
+    "TASK-YASHVI-002": {
+      "task_id": "TASK-YASHVI-002",
+      "status": "Pending",
+      "updated_by": "Shift Commander",
+      "updated_at": "2026-11-16 13:50:58",
+      "remarks": "Assigned to Shri Om Infotech B-308/309"
+    }
+  },
+  "officers": {
+    "WPC - ૨૦૦૨૭ - કોમલ દિનેશભાઈ": {
+      "officer_name": "WPC - ૨૦૦૨૭ - કોમલ દિનેશભાઈ",
+      "attended": true,
+      "status": "On Duty (In Progress)",
+      "reporting_time": "2026-11-16 12:58:14",
+      "verified_by": "Geofence Check-in (7.6m away)",
+      "updated_at": "2026-11-16 12:58:14"
+    },
+    "Head Con Yashvi K Rathod": {
+      "officer_name": "Head Con Yashvi K Rathod",
+      "attended": true,
+      "status": "On Duty (In Progress)",
+      "reporting_time": "2026-11-16 14:10:02",
+      "verified_by": "Geofence Check-in (373.1m away)",
+      "updated_at": "2026-11-16 14:10:02"
+    },
+    "PC - ૧૮૪૨ - મહેશભાઈ રબારી (બકલ નં. ૧૮૪૨)": {
+      "officer_name": "PC - ૧૮૪૨ - મહેશભાઈ રબારી (બકલ નં. ૧૮૪૨)",
+      "attended": true,
+      "status": "On Duty (In Progress)",
+      "reporting_time": "2026-11-17 15:17:28",
+      "verified_by": "Geofence Check-in (7.6m away)",
+      "updated_at": "2026-11-17 15:17:28"
+    },
+    "ASI - ૨૧૧૫ - દશરથસિંહ તખતસિંહ": {
+      "officer_name": "સિગ્નલ વગરના અધિકારી",
+      "attended": true,
+      "status": "On Duty (In Progress)",
+      "reporting_time": "2026-11-16 13:58:12",
+      "verified_by": "Geofence Check-in (0.0m away)",
+      "updated_at": "2026-11-16 13:58:12"
+    }
+  }
+}

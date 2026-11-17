@@ -1,0 +1,29 @@
+# Python environment
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+
+# Environment secrets
+.env
+
+# Generated data & reports
+data/reports/*
+!data/reports/.gitkeep
+data/logs/*
+!data/logs/.gitkeep
+data/email_outbox/*
+!data/email_outbox/.gitkeep
+data/shift_daemon_state.json
+
+# Large local binaries
+cloudflared.exe
+
+# Testing & coverage
+.pytest_cache/
+.coverage
+htmlcov/

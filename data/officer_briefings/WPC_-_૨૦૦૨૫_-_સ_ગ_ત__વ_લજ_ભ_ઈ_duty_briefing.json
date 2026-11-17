@@ -1,0 +1,25 @@
+{
+  "officer_name": "WPC - ૨૦૦૨૫ - સંગીતા વેલજીભાઈ",
+  "is_senior": false,
+  "shift_category": "morning",
+  "report_id": "SHR-20261117-49FCF009",
+  "dispatched_at": "2026-11-17 14:59:11",
+  "handover_date": "૨૮-૧૦-૨૦૨૬",
+  "shift_name": "બંદોબસ્ત પહેરો (Bandobast Watch)",
+  "shift_timing": "08:00 થી 20:00",
+  "reporting_time": "07:45 કલાકે (૧૫ મિનિટ વહેલા હાજરી / રોલ કોલ)",
+  "duty_location": "મેટ્રો સ્ટેશન - બંદોબસ્ત સુરક્ષા ચોકી",
+  "lead_supervisor": "શ્રી આર જે યોગી સાહેબ",
+  "duty_type": "બંદોબસ્ત સુરક્ષા વ્યવસ્થા (Bandobast Duty)",
+  "station_precinct": "અમદાવાદ શહેર પોલીસ મુખ્યાલય — એફ-૧૨ કંપની",
+  "total_tasks": 1,
+  "tasks": [
+    {
+      "task_id": "TASK-036",
+      "instructions": "મંજૂર રજા સમયગાળો પૂર્ણ થતાં નિયત સમયે મુખ્યાલય ખાતે હાજરી નોંધાવવી.",
+      "urgency": "High",
+      "status": "Pending",
+      "source_excerpt": "૪૫ - WPC - ૨૦૦૨૫ - સંગીતા વેલજીભાઈ - મેટ્રો બંદોબસ્ત - ગેરહાજર (Absent) - રજા પૂર્ણ છતાં ગેરહાજર - ગેરહાજર / Absent - રજા થી ગેરહાજર"
+    }
+  ]
+}

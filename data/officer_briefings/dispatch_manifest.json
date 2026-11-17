@@ -1,0 +1,16 @@
+{
+  "dispatch_timestamp": "2026-11-17 15:17:29",
+  "report_id": "SHR-20261117-A10983EA",
+  "handover_date": "Not specified",
+  "shift_name": "Not specified",
+  "shift_batch": "night_bandobast",
+  "shift_batch_display": "Night & Bandobast Shift (Dispatched at Noon at 12:30)",
+  "lead_supervisor": "Not specified",
+  "total_roster_officers": 0,
+  "total_officers_dispatched": 0,
+  "total_tasks_dispatched": 0,
+  "unassigned_tasks_count": 0,
+  "dispatched_roster": [],
+  "full_roster": [],
+  "unassigned_tasks": []
+}

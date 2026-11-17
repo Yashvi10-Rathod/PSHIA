@@ -1,0 +1,25 @@
+{
+  "officer_name": "Det. Reynolds",
+  "is_senior": false,
+  "shift_category": "morning",
+  "report_id": "SHR-20261117-74A8B808",
+  "dispatched_at": "2026-11-17 15:17:29",
+  "handover_date": "2026-10-29",
+  "shift_name": "Day Watch (07:00 - 15:30)",
+  "shift_timing": "16:30 થી 00:30",
+  "reporting_time": "16:15 કલાકે (૧૫ મિનિટ વહેલા હાજરી / રોલ કોલ)",
+  "duty_location": "પોલીસ મુખ્યાલય, અમદાવાદ શહેર",
+  "lead_supervisor": "Sgt. Marcus Miller #402",
+  "duty_type": "સામાન્ય પોલીસ ફરજ (General Police Duty)",
+  "station_precinct": "West District Precinct",
+  "total_tasks": 1,
+  "tasks": [
+    {
+      "task_id": "TASK-002",
+      "instructions": "Review and log chain of custody evidence before the specified deadline.",
+      "urgency": "Routine",
+      "status": "Pending",
+      "source_excerpt": "Case #24-8891 (Commercial burglary at 440 Main St): Fingerprint latent lifts secured in Evidence Locker 4. Det. Reynolds must review and log chain of custody evidence before 16:30 hours."
+    }
+  ]
+}
