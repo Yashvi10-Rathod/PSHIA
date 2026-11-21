@@ -173,7 +173,7 @@
     ],
     "latitude": 23.024,
     "longitude": 72.538,
-    "radius_meters": 600.0
+    "radius_meters": 100.0
   },
   "default_hq": {
     "id": "default_hq",

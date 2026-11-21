@@ -152,10 +152,9 @@ class GeofenceManager:
         # Calculate exact distance
         distance = haversine_distance_meters(phone_lat, phone_lon, post_lat, post_lon)
 
-        # Smart Indoor & Cellular Drift Tolerance:
-        # Multi-story commercial complexes (e.g. Gopal Palace 308-309) cause Wi-Fi and cell tower drift.
-        # We allow an adaptive perimeter so indoor officers on duty are verified smoothly without false warnings.
-        effective_radius = max(radius, radius + (accuracy_meters * 0.75), 600.0)
+        # Standard Duty Perimeter:
+        # Duty post perimeter is strictly calibrated to around ~100m distance from the assigned post.
+        effective_radius = max(radius, min(radius + (accuracy_meters * 0.5), 100.0))
         verified = distance <= effective_radius
 
         if verified:
