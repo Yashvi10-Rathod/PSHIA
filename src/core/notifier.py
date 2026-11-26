@@ -640,7 +640,7 @@ class EmailNotifier:
         is_live_target = has_smtp_configured() and (not recipient_email.endswith(f"@{POLICE_EMAIL_DOMAIN}") or is_mocked)
         if is_live_target:
             try:
-                server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=10)
+                server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=25)
                 if SMTP_TLS:
                     server.starttls()
                 if SMTP_PASS:

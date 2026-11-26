@@ -4,7 +4,7 @@
       "task_id": "TASK-999",
       "status": "In Progress",
       "updated_by": "Commander Test",
-      "updated_at": "2026-11-17 15:17:28",
+      "updated_at": "2026-11-26 16:00:42",
       "remarks": ""
     },
     "TASK-YASHVI-001": {
@@ -43,9 +43,9 @@
       "officer_name": "PC - ૧૮૪૨ - મહેશભાઈ રબારી (બકલ નં. ૧૮૪૨)",
       "attended": true,
       "status": "On Duty (In Progress)",
-      "reporting_time": "2026-11-17 15:17:28",
+      "reporting_time": "2026-11-26 16:00:42",
       "verified_by": "Geofence Check-in (7.6m away)",
-      "updated_at": "2026-11-17 15:17:28"
+      "updated_at": "2026-11-26 16:00:42"
     },
     "ASI - ૨૧૧૫ - દશરથસિંહ તખતસિંહ": {
       "officer_name": "સિગ્નલ વગરના અધિકારી",
@@ -55,5 +55,6 @@
       "verified_by": "Geofence Check-in (0.0m away)",
       "updated_at": "2026-11-16 13:58:12"
     }
-  }
+  },
+  "duty_history": {}
 }

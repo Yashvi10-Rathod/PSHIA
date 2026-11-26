@@ -68,7 +68,7 @@ class TestTaskDispatcher(unittest.TestCase):
         """Verifies automated slicing, individual JSON/Excel generation, and central manifest."""
         with tempfile.TemporaryDirectory() as tmp_dir:
             out_path = Path(tmp_dir)
-            manifest = TaskDispatcher.auto_dispatch_all(self.report, output_dir=out_path)
+            manifest = TaskDispatcher.auto_dispatch_all(self.report, output_dir=out_path, deconflict_duties=False)
 
             self.assertEqual(manifest["total_officers_dispatched"], 2)
             self.assertEqual(manifest["total_tasks_dispatched"], 3)
@@ -84,6 +84,22 @@ class TestTaskDispatcher(unittest.TestCase):
             self.assertTrue(davis_excel.exists())
             self.assertTrue(reynolds_json.exists())
             self.assertTrue(manifest_file.exists())
+
+    @patch("src.core.notifier.has_smtp_configured", return_value=False)
+    def test_auto_dispatch_with_priority_deconfliction(self, mock_has_smtp):
+        """Verifies same-day duplicate duties retain only higher priority task (HIGH > ROUTINE)."""
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            out_path = Path(tmp_dir)
+            manifest = TaskDispatcher.auto_dispatch_all(self.report, output_dir=out_path, deconflict_duties=True)
+
+            # Officer Davis had TASK-001 (Routine) and TASK-003 (High)
+            # Davis retains only TASK-003; TASK-001 moved to unassigned
+            self.assertEqual(manifest["total_officers_dispatched"], 2)
+            self.assertEqual(manifest["total_tasks_dispatched"], 2)
+            self.assertEqual(manifest["unassigned_tasks_count"], 2)
+            self.assertEqual(len(manifest["deconflicted_duties"]), 1)
+            self.assertEqual(manifest["deconflicted_duties"][0]["officer_name"], "Officer Davis")
+            self.assertEqual(manifest["deconflicted_duties"][0]["retained_task_id"], "TASK-003")
 
 
 if __name__ == "__main__":

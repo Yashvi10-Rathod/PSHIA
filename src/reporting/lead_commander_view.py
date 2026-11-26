@@ -139,15 +139,25 @@ class LeadCommanderView:
 
             live_gps = f"{float(p_lat):.4f}, {float(p_lon):.4f}" if (p_lat is not None and p_lon is not None) else "Pending"
 
-            status_display = "✅ ON DUTY" if is_on_duty else "⏳ PENDING"
-            status_tag = "on_duty" if is_on_duty else "pending"
+            today_str = datetime.now().strftime("%Y-%m-%d")
+            is_resting, rest_rec = TaskStatusRegistry.is_officer_on_mandatory_rest(nm, today_str)
+
+            if is_resting:
+                status_display = "🏖️ REST / HOLIDAY"
+                status_tag = "rest_holiday"
+                dist_str = f"Post-24h Rest ({rest_rec.get('duty_date')})"
+            else:
+                status_display = "✅ ON DUTY" if is_on_duty else "⏳ PENDING"
+                status_tag = "on_duty" if is_on_duty else "pending"
 
             # Filter if requested
             if filter_status:
                 filt_clean = filter_status.strip().lower()
-                if filt_clean in ("on_duty", "onduty", "verified", "active") and not is_on_duty:
+                if filt_clean in ("on_duty", "onduty", "verified", "active") and status_tag != "on_duty":
                     continue
-                if filt_clean in ("pending", "absent", "waiting") and is_on_duty:
+                if filt_clean in ("pending", "absent", "waiting") and status_tag != "pending":
+                    continue
+                if filt_clean in ("rest", "holiday", "off") and status_tag != "rest_holiday":
                     continue
                 if filt_clean in ("bandobast", "bandobust", "security") and "બંદોબસ્ત" not in raw_dtype:
                     continue

@@ -580,7 +580,7 @@ class ShiftAttendanceReporter:
         delivery_status = "staged"
         if has_smtp_configured():
             try:
-                server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=12)
+                server = smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=25)
                 if SMTP_TLS:
                     server.starttls()
                 if SMTP_PASS:

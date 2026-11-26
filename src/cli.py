@@ -110,6 +110,26 @@ def process_notes_text(
     report = extractor.analyze(raw_text, metadata=implicit_meta, language=active_lang)
     from src.storage.task_registry import TaskStatusRegistry
     TaskStatusRegistry.apply_to_report(report)
+
+    # 3b. Operational De-confliction & Mandatory Rest Rules:
+    # Rule 1: 24-Hour Duty -> Next Calendar Day Mandatory Rest/Holiday (duty suppressed & reallocated).
+    # Rule 2: Same-Day Concurrent Duty Prioritization (highest priority duty retained; secondary reallocated).
+    deconflict_info = TaskDispatcher.deconflict_report_duties(report)
+    if deconflict_info.get("rest_conflicts"):
+        print("\n" + "!" * 74)
+        print("  [!] MANDATORY REST DAY ENFORCED (POST 24-HOUR DUTY FATIGUE RULE):")
+        for rc in deconflict_info["rest_conflicts"]:
+            print(f"      * Officer {rc['officer_name']}: Completed 24-hr duty on {rc['prior_duty_date']}.")
+            print(f"        -> On mandatory rest today ({rc['rest_date']}). Task [{rc['task_id']}] moved to Unassigned Pool.")
+        print("!" * 74)
+    if deconflict_info.get("priority_conflicts"):
+        print("\n" + "=" * 74)
+        print("  [*] CONCURRENT DUTY DE-CONFLICTION (HIGHEST PRIORITY DUTY ASSIGNED):")
+        for pc in deconflict_info["priority_conflicts"]:
+            print(f"      * Officer {pc['officer_name']}: Retained primary duty [{pc['retained_task_id']}] ({pc['retained_urgency']}).")
+            print(f"        -> Secondary duty [{pc['deconflicted_task_id']}] reallocated to Unassigned Pool.")
+        print("=" * 74)
+
     _CURRENT_LOADED_REPORT = report
 
     # 4. Render to Terminal Console (Role-Based Access Control + Multilingual)
@@ -234,6 +254,20 @@ def display_dispatch_manifest(lang: str = None):
                 print(f"\n  #{idx} {urg_badge} {u.get('task_id')} -- Allocation Status: PENDING SUPERVISOR ACTION")
                 print(f"      Description: {u.get('description')}")
                 print(f"      Action     : Incoming supervisor must explicitly assign an officer.")
+
+        # MANDATORY REST OFFICERS (POST 24-HR DUTY)
+        rest_officers = manifest.get("mandatory_rest_officers", [])
+        if rest_officers:
+            print(f"\n [OFFICERS ON MANDATORY REST / HOLIDAY (POST 24-HR DUTY)] (Total: {len(rest_officers)})")
+            for idx, ro in enumerate(rest_officers, 1):
+                print(f"  #{idx} Officer: {ro.get('officer_name'):<25} | Rest Date: {ro.get('rest_date')} | 24-hr Duty: {ro.get('prior_duty_date')}")
+
+        # DE-CONFLICTED SAME-DAY DUTIES
+        deconflicted = manifest.get("deconflicted_duties", [])
+        if deconflicted:
+            print(f"\n [SAME-DAY CONCURRENT DUTIES DE-CONFLICTED] (Total: {len(deconflicted)})")
+            for idx, dc in enumerate(deconflicted, 1):
+                print(f"  #{idx} Officer: {dc.get('officer_name'):<25} | Retained Priority Task: {dc.get('retained_task_id')} | De-conflicted Task: {dc.get('deconflicted_task_id')}")
 
         email_notifs = manifest.get("email_notifications", {})
         if email_notifs:
@@ -689,6 +723,47 @@ def autonomous_loader_prompt(lang: str = None):
             print(f"\n[+] Attendance officially recorded for: {off_arg}")
             print(f"    - Status: IN PROGRESS (On Duty / હાજર)")
             print(f"    - Verified By: Lead Supervisor at {res['updated_at']}")
+            continue
+
+        if cleaned_lower.startswith("24hr ") or cleaned_lower.startswith("24h "):
+            parts = cleaned.split()
+            from src.storage.task_registry import TaskStatusRegistry
+            from datetime import date
+            if len(parts) >= 2:
+                target_date_str = str(date.today())
+                if len(parts) >= 3 and re.match(r"\d{4}[-/.]\d{1,2}[-/.]\d{1,2}", parts[-1]):
+                    target_date_str = parts[-1]
+                    off_name = " ".join(parts[1:-1])
+                else:
+                    off_name = " ".join(parts[1:])
+                entry = TaskStatusRegistry.record_duty_shift(
+                    officer_name=off_name,
+                    duty_date_str=target_date_str,
+                    shift_name="24-Hour Duty Watch",
+                    is_24hr=True,
+                )
+                print(f"\n[+] 24-Hour Duty Officially Recorded for: {off_name}")
+                print(f"    - Duty Date           : {entry['duty_date']}")
+                print(f"    - Mandatory Rest Date : {entry['mandatory_rest_date']} (HOLIDAY/OFF)")
+                print(f"    - Next-Day Rule       : Officer will automatically be excluded from duty on {entry['mandatory_rest_date']}.")
+            else:
+                print("\n[!] Usage: 24hr <Officer Name> [YYYY-MM-DD]")
+            continue
+
+        if cleaned_lower in ("rest", "resting", "holidays", "leave"):
+            from src.storage.task_registry import TaskStatusRegistry
+            from datetime import date
+            today_str = str(date.today())
+            resting = TaskStatusRegistry.get_officers_on_mandatory_rest(today_str)
+            print("\n" + "=" * 65)
+            print(f"  OFFICERS ON MANDATORY REST (POST 24-HR DUTY) -- {today_str}")
+            print("=" * 65)
+            if not resting:
+                print("  [+] No officers currently scheduled for mandatory rest today.")
+            else:
+                for idx, r in enumerate(resting, 1):
+                    print(f"  #{idx} {r['officer_name']:<28} | Prior 24-hr Duty: {r['prior_duty_date']}")
+            print("=" * 65 + "\n")
             continue
 
         target_file = cleaned if cleaned else str(default_file)

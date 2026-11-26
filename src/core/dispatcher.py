@@ -8,15 +8,16 @@ from datetime import datetime
 import json
 from pathlib import Path
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 from src.config import DATA_DIR
-from src.core.models import HandoverTask, ShiftHandoverReport, ShiftMetadata, TaskStatus, UrgencyLevel
+from src.core.models import AmbiguityFlag, HandoverTask, ShiftHandoverReport, ShiftMetadata, TaskStatus, UrgencyLevel
 from src.core.security import log_audit_event
+from src.storage.task_registry import TaskStatusRegistry
 
 
 DISPATCH_DIR = DATA_DIR / "officer_briefings"
@@ -37,6 +38,198 @@ class TaskDispatcher:
         return sorted(list(officers))
 
     @classmethod
+    def is_24_hour_duty(cls, text_content: str) -> bool:
+        """
+        Detects if a duty assignment corresponds to a 24-hour continuous watch/shift.
+        Recognizes Gujarati & English keywords and 24-hour timing spans (e.g. 08:00 to 08:00).
+        """
+        text = str(text_content).lower()
+        patterns = [
+            r"૨૪\s*કલાક",
+            r"24\s*કલાક",
+            r"24\s*(?:hrs?|hours?|hr)\b",
+            r"૨૪\s*(?:કલાકે|કલાકની|કલાકનો)",
+            r"24-?hour",
+            r"24-?hr",
+            r"૨૪\s*કલાક\s*ફરજ",
+            r"08:00\s*(?:થી|to|-)\s*08:00",
+            r"૦૮:૦૦\s*(?:થી|to|-)\s*૦૮:૦૦",
+            r"09:00\s*(?:થી|to|-)\s*09:00",
+            r"૦૯:૦૦\s*(?:થી|to|-)\s*૦૯:૦૦",
+            r"20:00\s*(?:થી|to|-)\s*20:00",
+            r"૨૦:૦૦\s*(?:થી|to|-)\s*૨૦:૦૦",
+        ]
+        return any(re.search(pat, text) for pat in patterns)
+
+    @classmethod
+    def calculate_task_priority(cls, task: HandoverTask) -> Tuple[int, int]:
+        """
+        Calculates priority score for a task to resolve same-day concurrent duty conflicts.
+        Returns: (urgency_score, operational_importance_score)
+        Higher score takes priority:
+        1. Urgency: HIGH (3) > MEDIUM (2) > ROUTINE (1)
+        2. Operational Importance:
+           - VIP Bandobast / Emergency / Crime / 112 / Critical Security (3)
+           - Sector Patrol / Checkpoint / Branch Duty (2)
+           - General Desk / Routine / Grocery / Leave (1)
+        """
+        urgency_scores = {
+            UrgencyLevel.HIGH: 3,
+            UrgencyLevel.MEDIUM: 2,
+            UrgencyLevel.ROUTINE: 1,
+        }
+        urg_score = urgency_scores.get(task.urgency, 1)
+
+        desc = task.description.lower()
+        if any(k in desc for k in ["vip", "બંદોબસ્ત", "bandobast", "emergency", "૧૧૨", "112", "crime", "ક્રાઇમ", "તાકીદ", "urgent", "critical"]):
+            imp_score = 3
+        elif any(k in desc for k in ["પેટ્રોલિંગ", "patrol", "ચોકી", "શાખા", "સુરક્ષા", "security", "guard", "ગાર્ડ", "ટ્રાફિક", "traffic"]):
+            imp_score = 2
+        else:
+            imp_score = 1
+
+        return (urg_score, imp_score)
+
+    @classmethod
+    def deconflict_report_duties(
+        cls,
+        report: ShiftHandoverReport,
+        apply_rest_rule: bool = True,
+        apply_priority_rule: bool = True,
+    ) -> Dict[str, Any]:
+        """
+        Core Operational De-confliction Engine:
+        Rule 1: Post-24-Hour Duty Mandatory Next-Day Rest/Holiday:
+                - Detects 24-hr duties and registers them in task registry.
+                - If an officer worked a 24-hr duty on the prior calendar day, they are on mandatory
+                  holiday/rest today. Their active duty is suppressed and returned to Unassigned Pool.
+        Rule 2: Same-Day Multiple Duty Prioritization:
+                - If an officer has > 1 task assigned on the same day, retains ONLY the single
+                  highest priority task. Secondary conflicting tasks are de-conflicted and returned to Unassigned Pool.
+        """
+        handover_date = report.metadata.handover_date
+        canonical_date = TaskStatusRegistry.normalize_date(handover_date)
+        date_str = canonical_date.strftime("%Y-%m-%d") if canonical_date else handover_date
+
+        rest_conflicts = []
+        priority_conflicts = []
+        identified_24hr_duties = []
+
+        # Step 1: Detect and register any 24-hour duties in this report
+        for task in report.tasks:
+            assigned = task.assigned_to.strip()
+            if not assigned or assigned.lower() == "not specified":
+                continue
+
+            full_desc = f"{task.description} {task.deadline}"
+            if cls.is_24_hour_duty(full_desc):
+                clean_name = cls.clean_officer_name(assigned)
+                TaskStatusRegistry.record_duty_shift(
+                    officer_name=clean_name,
+                    duty_date_str=date_str,
+                    shift_name="૨૪ કલાક ફરજ (24-Hour Duty)",
+                    is_24hr=True,
+                    task_id=task.task_id,
+                    duty_location=task.description[:50],
+                )
+                identified_24hr_duties.append({
+                    "officer_name": clean_name,
+                    "task_id": task.task_id,
+                    "date": date_str,
+                })
+
+        # Step 2: Enforce Rule 1 - Post-24hr Mandatory Rest Rule
+        if apply_rest_rule:
+            for task in report.tasks:
+                assigned = task.assigned_to.strip()
+                if not assigned or assigned.lower() == "not specified":
+                    continue
+
+                clean_name = cls.clean_officer_name(assigned)
+                is_on_rest, rest_record = TaskStatusRegistry.is_officer_on_mandatory_rest(clean_name, date_str)
+                if is_on_rest:
+                    prior_date = rest_record.get("duty_date", "previous day")
+                    # Suppress active assignment for resting officer
+                    task.assigned_to = "Not specified"
+                    orig_desc = task.description
+                    task.description = f"[REST-DAY CONFLICT: 24HR POST-DUTY] {clean_name} completed 24-hr duty on {prior_date}. On mandatory rest/holiday on {date_str}. Task reallocated to Unassigned Pool. Original Duty: {orig_desc}"
+
+                    rest_conflicts.append({
+                        "officer_name": clean_name,
+                        "task_id": task.task_id,
+                        "prior_duty_date": prior_date,
+                        "rest_date": date_str,
+                        "original_duty": orig_desc,
+                    })
+
+                    report.ambiguities.append(
+                        AmbiguityFlag(
+                            issue_type="Mandatory Rest Day Conflict",
+                            detail=f"Officer {clean_name} is on mandatory rest/holiday on {date_str} following a 24-hour shift on {prior_date}. Task [{task.task_id}] moved to unassigned pool.",
+                            recommendation="Assign an alternate available officer from the active roster.",
+                        )
+                    )
+
+        # Step 3: Enforce Rule 2 - Same-Day Concurrent Duty Prioritization
+        if apply_priority_rule:
+            # Group tasks by assigned officer
+            officer_tasks_map: Dict[str, List[HandoverTask]] = {}
+            for task in report.tasks:
+                assigned = task.assigned_to.strip()
+                if not assigned or assigned.lower() == "not specified":
+                    continue
+                clean_name = cls.clean_officer_name(assigned)
+                if clean_name not in officer_tasks_map:
+                    officer_tasks_map[clean_name] = []
+                officer_tasks_map[clean_name].append(task)
+
+            for clean_name, t_list in officer_tasks_map.items():
+                if len(t_list) > 1:
+                    # Sort tasks by priority descending (highest priority first)
+                    sorted_tasks = sorted(t_list, key=cls.calculate_task_priority, reverse=True)
+                    retained_task = sorted_tasks[0]
+                    deconflicted = sorted_tasks[1:]
+
+                    for sec_task in deconflicted:
+                        orig_desc = sec_task.description
+                        sec_task.assigned_to = "Not specified"
+                        sec_task.description = f"[DE-CONFLICTED] {clean_name} allocated to higher-priority duty [{retained_task.task_id}] ({retained_task.urgency.value}). Reallocated to Unassigned Pool. Original Duty: {orig_desc}"
+
+                        priority_conflicts.append({
+                            "officer_name": clean_name,
+                            "retained_task_id": retained_task.task_id,
+                            "retained_urgency": retained_task.urgency.value,
+                            "deconflicted_task_id": sec_task.task_id,
+                            "original_duty": orig_desc,
+                        })
+
+                        report.ambiguities.append(
+                            AmbiguityFlag(
+                                issue_type="Concurrent Duty De-confliction",
+                                detail=f"Officer {clean_name} had duplicate duties on {date_str}. Priority duty [{retained_task.task_id}] ({retained_task.urgency.value}) retained. Secondary duty [{sec_task.task_id}] moved to unassigned pool.",
+                                recommendation="Supervisor must allocate the de-conflicted duty to another officer.",
+                            )
+                        )
+
+        summary = {
+            "handover_date": date_str,
+            "identified_24hr_duties": identified_24hr_duties,
+            "rest_conflicts": rest_conflicts,
+            "priority_conflicts": priority_conflicts,
+        }
+
+        if rest_conflicts or priority_conflicts or identified_24hr_duties:
+            log_audit_event("ROSTER_DUTY_DECONFLICTED", {
+                "report_id": report.report_id,
+                "date": date_str,
+                "rest_conflicts_count": len(rest_conflicts),
+                "priority_conflicts_count": len(priority_conflicts),
+                "identified_24hr_count": len(identified_24hr_duties),
+            })
+
+        return summary
+
+    @classmethod
     def auto_dispatch_all(
         cls,
         report: ShiftHandoverReport,
@@ -45,18 +238,27 @@ class TaskDispatcher:
         lang: Optional[str] = None,
         shift_filter: Optional[str] = None,
         generate_excel_slips: bool = True,
+        deconflict_duties: bool = True,
     ) -> Dict[str, Any]:
         """
         AUTOMATION CORE:
-        1. Slices master report tasks by assigned officer.
-        2. Supports Shift-Wise Staggered Partitioning (Morning / Noon / Night) to eliminate email rate-limiting.
-        3. Automatically generates individualized Excel and JSON duty files for each officer in the target batch.
-        4. Identifies unassigned tasks requiring supervisor assignment.
-        5. Automatically dispatches email reminders to each respective officer with their Excel duty slip attached.
-        6. Writes a central dispatch manifest for the Lead Inspector.
+        1. De-conflicts officer tasks:
+           - Post-24hr mandatory rest enforcement (Day D 24-hr duty -> Day D+1 holiday/off).
+           - Same-day concurrent duty prioritization (highest urgency/importance retained).
+        2. Slices master report tasks by assigned officer.
+        3. Supports Shift-Wise Staggered Partitioning (Morning / Noon / Night).
+        4. Automatically generates individualized Excel and JSON duty files for each officer.
+        5. Identifies unassigned tasks requiring supervisor assignment.
+        6. Automatically dispatches email reminders to each respective officer.
+        7. Writes a central dispatch manifest for the Lead Inspector.
         """
         dest_dir = output_dir or DISPATCH_DIR
         dest_dir.mkdir(parents=True, exist_ok=True)
+
+        # Apply operational de-confliction & post-24hr rest rules
+        deconflict_summary = {}
+        if deconflict_duties:
+            deconflict_summary = cls.deconflict_report_duties(report)
 
         filter_cat = cls.normalize_shift_category(shift_filter)
         officers = cls.get_assigned_officers(report)
@@ -144,6 +346,9 @@ class TaskDispatcher:
             "total_officers_dispatched": len(batch_email_officers),
             "total_tasks_dispatched": sum(o["task_count"] for o in batch_email_officers),
             "unassigned_tasks_count": len(unassigned_tasks),
+            "mandatory_rest_officers": deconflict_summary.get("rest_conflicts", []),
+            "deconflicted_duties": deconflict_summary.get("priority_conflicts", []),
+            "identified_24hr_duties": deconflict_summary.get("identified_24hr_duties", []),
             "dispatched_roster": batch_email_officers,
             "full_roster": dispatched_officers,
             "unassigned_tasks": [

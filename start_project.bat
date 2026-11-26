@@ -20,8 +20,9 @@ echo [*] Checking automated Shift Attendance Audit Daemon (8:00 AM, 10:30 AM, 8:
 start /b "" "C:\Users\DELL\AppData\Local\Programs\Python\Python313\python.exe" -u src/core/shift_audit_daemon.py
 
 echo.
-echo [*] Active Cloudflare Mobile Tunnel:
-echo     https://purpose-investors-backed-again.trycloudflare.com
+echo [*] Local Portal Links:
+echo     Commander Board : http://localhost:8080/commander
+echo     Mobile Check-in : http://localhost:8080/checkin
 echo [*] Lead Officer Email Reports:
 echo     Delivering to: ryashviofficial10@gmail.com
 echo     Instant report trigger: run_shift_audit.bat
