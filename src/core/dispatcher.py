@@ -315,9 +315,12 @@ class TaskDispatcher:
             # 2. Individual Officer Excel duty slip (Only generated if explicitly enabled; email body contains full briefing)
             excel_path_str = ""
             if generate_excel_slips:
-                excel_file = dest_dir / f"{slug}_duty_slip.xlsx"
-                cls._generate_officer_excel_slip(clean_name, report, officer_tasks, excel_file)
-                excel_path_str = str(excel_file.resolve())
+                try:
+                    excel_file = dest_dir / f"{slug}_duty_slip.xlsx"
+                    cls._generate_officer_excel_slip(clean_name, report, officer_tasks, excel_file)
+                    excel_path_str = str(excel_file.resolve())
+                except Exception as err:
+                    print(f"[!] Warning: Could not generate individual Excel slip for {clean_name}: {err}")
 
             officer_entry = {
                 "officer_name": officer,

@@ -28,11 +28,17 @@ PROCESSED_INDEX_FILE = LOGS_DIR / "processed_files.json"
 class RosterWatcher:
     """Monitors incoming directories and automatically triggers autonomous processing."""
 
-    def __init__(self, watch_dir: Optional[Path] = None, processed_file: Optional[Path] = None):
+    def __init__(
+        self,
+        watch_dir: Optional[Path] = None,
+        processed_file: Optional[Path] = None,
+        shift_filter: str = "all",
+    ):
         self.watch_dir = Path(watch_dir) if watch_dir else INCOMING_DIR
         self.watch_dir.mkdir(parents=True, exist_ok=True)
         self.processed_file = Path(processed_file) if processed_file else PROCESSED_INDEX_FILE
         self.processed_records: Dict[str, Dict] = self._load_processed_records()
+        self.shift_filter = shift_filter
 
     def _load_processed_records(self) -> Dict[str, Dict]:
         """Loads index of previously processed files to prevent duplicate executions."""
@@ -105,7 +111,7 @@ class RosterWatcher:
         print("=" * 74 + "\n")
 
         try:
-            report = run_autonomous_data_pipeline(str(file_path), lang=lang)
+            report = run_autonomous_data_pipeline(str(file_path), lang=lang, shift_filter=self.shift_filter)
             if report:
                 file_hash = self.calculate_file_hash(file_path)
                 abs_path_str = str(file_path.resolve())

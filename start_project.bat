@@ -3,7 +3,24 @@ chcp 65001 >nul
 cd /d "%~dp0"
 echo ==============================================================================
 echo    GUJARAT POLICE SHIFT HANDOVER AI AGENT -- MASTER LAUNCHER
+echo    અમદાવાદ શહેર પોલીસ મુખ્યાલય -- સ્વાયત્ત સંચાલન પ્રણાલી
 echo ==============================================================================
+echo.
+echo  SELECT LAUNCH MODE / મોડ પસંદ કરો:
+echo    [1] 100%% Full Autonomous Engine (Auto Excel Ingestion + Duty Watcher + Web) [RECOMMENDED]
+echo    [2] Interactive Terminal Console (Manual commands / CLI review)
+echo.
+set /p MODE="Select mode (1 or 2, default is 1): "
+if "%MODE%"=="2" goto INTERACTIVE
+
+:AUTONOMOUS
+echo.
+echo [*] Launching 100% Full Autonomous Orchestration Engine...
+"C:\Users\DELL\AppData\Local\Programs\Python\Python313\python.exe" -u src/core/autonomous_orchestrator.py
+pause
+exit /b
+
+:INTERACTIVE
 echo.
 echo [*] Checking background Geofence Server on port 8080...
 netstat -ano | findstr 8080 >nul
